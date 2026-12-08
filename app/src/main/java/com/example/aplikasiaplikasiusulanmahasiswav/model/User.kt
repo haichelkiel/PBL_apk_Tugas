@@ -8,11 +8,14 @@ data class User(
     val nimOrKtp: String,
     val prodiOrCompany: String,
     val jabatan: String,
+    val password: String = "Pbl12345",
     val isActive: Boolean = true
 ) {
-    enum class Role {
-        MAHASISWA,
-        MITRA_INDUSTRI,
-        DOSEN
+    enum class Role(val label: String) {
+        MAHASISWA("Mahasiswa"),
+        MITRA_INDUSTRI("Mitra Industri"),
+        DOSEN("Dosen / Manpro"),
+        PRAKTISI("Praktisi"),
+        PMM("PMM")
     }
 }

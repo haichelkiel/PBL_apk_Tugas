@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/white"
@@ -12,21 +11,54 @@
         android:layout_height="match_parent"
         android:background="@color/white"
         android:paddingHorizontal="24dp"
-        android:paddingVertical="32dp">
+        android:paddingVertical="20dp">
+
+        <!-- Back Button to Home / Menu Utama -->
+        <LinearLayout
+            android:id="@+id/btnLoginBackHome"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_notice_box"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="8dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <ImageView
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                android:contentDescription="Kembali ke Menu Utama"
+                android:src="@drawable/ic_arrow_back"
+                app:tint="@color/pbl_primary" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:text="Kembali ke Menu Utama"
+                android:textColor="@color/pbl_primary"
+                android:textSize="12.5sp"
+                android:textStyle="bold" />
+        </LinearLayout>
 
         <LinearLayout
             android:id="@+id/loginFormContainer"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
             android:orientation="vertical"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintVertical_bias="0.22"
-            app:layout_constraintWidth_max="350dp">
+            app:layout_constraintTop_toBottomOf="@+id/btnLoginBackHome"
+            app:layout_constraintVertical_bias="0.14"
+            app:layout_constraintWidth_max="360dp">
 
-            <!-- Title: SIAP-PBL (Exact match from screenshot) -->
+            <!-- Title: SIAP-PBL -->
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -37,35 +69,44 @@
                 android:textSize="26sp"
                 android:textStyle="bold" />
 
-            <!-- Subtitle: Sistem Informasi Aktivitas Proyek PBL -->
+            <!-- Subtitle -->
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="5dp"
+                android:layout_marginTop="4dp"
                 android:gravity="center"
                 android:text="Sistem Informasi Aktivitas Proyek PBL"
                 android:textColor="#6C757D"
                 android:textSize="12sp" />
 
-            <!-- Gap between header and form -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:gravity="center"
+                android:text="Politeknik Pertanian Negeri Samarinda"
+                android:textColor="@color/pbl_primary"
+                android:textSize="11.5sp"
+                android:textStyle="bold" />
+
             <View
                 android:layout_width="match_parent"
-                android:layout_height="26dp" />
+                android:layout_height="22dp" />
 
             <!-- Dropdown: Pilih Jenis User -->
             <Spinner
                 android:id="@+id/spUserType"
                 android:layout_width="match_parent"
-                android:layout_height="38dp"
+                android:layout_height="40dp"
                 android:background="@drawable/bg_spinner_login"
                 android:paddingStart="12dp"
                 android:paddingEnd="36dp"
                 android:spinnerMode="dropdown" />
 
-            <!-- Input: ID Learning with Person Icon -->
+            <!-- Input: ID Learning / NIM / Email -->
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="38dp"
+                android:layout_height="40dp"
                 android:layout_marginTop="10dp"
                 android:background="@drawable/bg_input_login"
                 android:gravity="center_vertical"
@@ -78,7 +119,7 @@
                     android:layout_height="match_parent"
                     android:layout_weight="1"
                     android:background="@android:color/transparent"
-                    android:hint="ID Learning"
+                    android:hint="ID Learning / NIM / Email"
                     android:imeOptions="actionNext"
                     android:inputType="text"
                     android:textColor="#495057"
@@ -92,10 +133,10 @@
                     android:src="@drawable/ic_person_login" />
             </LinearLayout>
 
-            <!-- Input: Password with Lock Icon -->
+            <!-- Input: Password with Toggle Visibility -->
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="38dp"
+                android:layout_height="40dp"
                 android:layout_marginTop="10dp"
                 android:background="@drawable/bg_input_login"
                 android:gravity="center_vertical"
@@ -117,17 +158,18 @@
 
                 <ImageView
                     android:id="@+id/ivTogglePassword"
-                    android:layout_width="16dp"
-                    android:layout_height="16dp"
-                    android:contentDescription="Lock icon"
-                    android:src="@drawable/ic_lock_login" />
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:contentDescription="Tampilkan atau sembunyikan password"
+                    android:padding="3dp"
+                    android:src="@drawable/ic_visibility_off" />
             </LinearLayout>
 
             <!-- Sign In Button -->
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnSignIn"
                 android:layout_width="match_parent"
-                android:layout_height="38dp"
+                android:layout_height="40dp"
                 android:layout_marginTop="12dp"
                 android:background="@drawable/btn_login_siap"
                 android:insetTop="0dp"
@@ -136,15 +178,16 @@
                 android:text="Sign In"
                 android:textAllCaps="false"
                 android:textColor="@color/white"
-                android:textSize="13sp"
+                android:textSize="13.5sp"
+                android:textStyle="bold"
                 app:backgroundTint="@null"
                 app:cornerRadius="3dp" />
 
-            <!-- Red Links (Left-aligned, exact match from screenshot) -->
+            <!-- Red Utility Links matching pbl.polibatam.ac.id/apps/index.php?page=login -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
+                android:layout_marginTop="14dp"
                 android:gravity="start"
                 android:orientation="vertical">
 
@@ -152,28 +195,104 @@
                     android:id="@+id/tvResetPassword"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:paddingVertical="2dp"
+                    android:paddingVertical="3dp"
                     android:text="Reset Password Eksternal"
                     android:textColor="#DC3545"
-                    android:textSize="11.5sp" />
+                    android:textSize="12sp" />
 
                 <TextView
                     android:id="@+id/tvCheckAkun"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:paddingVertical="2dp"
+                    android:paddingVertical="3dp"
                     android:text="Check Akun Login for Detect Problem"
                     android:textColor="#DC3545"
-                    android:textSize="11.5sp" />
+                    android:textSize="12sp" />
 
                 <TextView
                     android:id="@+id/tvPanduan"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:paddingVertical="2dp"
+                    android:paddingVertical="3dp"
                     android:text="Panduan Penggunaan SIAP-PBL"
                     android:textColor="#DC3545"
-                    android:textSize="11.5sp" />
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:id="@+id/tvPrivacyNotice"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:paddingVertical="3dp"
+                    android:text="Privacy Notice"
+                    android:textColor="#DC3545"
+                    android:textSize="12sp" />
+            </LinearLayout>
+
+            <!-- Quick Demo Role Fill Box -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                android:background="#F8FAFC"
+                android:orientation="vertical"
+                android:padding="12dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Akun Uji Coba Politani Samarinda:"
+                    android:textColor="@color/text_title"
+                    android:textSize="11.5sp"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/btnDemoMahasiswa"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="4dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_notice_box"
+                        android:gravity="center"
+                        android:paddingVertical="6dp"
+                        android:text="Mahasiswa"
+                        android:textColor="@color/pbl_primary"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/btnDemoDosen"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginHorizontal="4dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_notice_box"
+                        android:gravity="center"
+                        android:paddingVertical="6dp"
+                        android:text="Dosen/Manpro"
+                        android:textColor="@color/pbl_primary"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/btnDemoMitra"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="4dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_notice_box"
+                        android:gravity="center"
+                        android:paddingVertical="6dp"
+                        android:text="Mitra"
+                        android:textColor="@color/pbl_primary"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
             </LinearLayout>
 
         </LinearLayout>

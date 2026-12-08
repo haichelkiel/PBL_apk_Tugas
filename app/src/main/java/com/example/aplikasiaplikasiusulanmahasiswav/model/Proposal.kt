@@ -14,10 +14,13 @@ data class Proposal(
     val solutionDescription: String,
     val expectedOutcomes: List<String>,
     val duration: String, // e.g. "1 Semester (Ganjil 2026/2027)"
+    val externalPartner: String = "Internal (Politani Samarinda)",
     val status: Status,
     val submittedAt: String,
     val reviewNotes: String = "",
-    val timelineStep: Int = 1 // 1: Submitted, 2: Document Verification, 3: Academic Review, 4: Approved/Assigned
+    val timelineStep: Int = 1, // 1: Submitted, 2: Document Verification, 3: Academic Review, 4: Approved/Assigned
+    val kanbanProgress: String = "Backlog (0/4 Task Selesai)",
+    val logbookCount: Int = 0
 ) {
     enum class Status(val displayName: String) {
         MENUNGGU_REVIEW("Menunggu Review"),

@@ -21,6 +21,7 @@
                 android:id="@+id/tvDetailCategory"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
+                android:layout_marginEnd="8dp"
                 android:layout_weight="1"
                 android:background="@drawable/bg_notice_box"
                 android:paddingHorizontal="10dp"
@@ -89,7 +90,7 @@
                 android:id="@+id/tvStep1"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="✓ 1. Usulan Dikirim oleh Mahasiswa"
+                android:text="✓ 1. Usulan Dikirim oleh Pengusul"
                 android:textColor="@color/status_approved"
                 android:textSize="12sp"
                 android:textStyle="bold" />
@@ -118,7 +119,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
-                android:text="✓ 4. Penetapan Dosen Pembimbing &amp; Siap Jalan"
+                android:text="✓ 4. Penetapan Pembimbing &amp; Board KANBAN Aktif"
                 android:textColor="@color/text_muted"
                 android:textSize="12sp" />
         </LinearLayout>
@@ -145,12 +146,12 @@
             android:textColor="#92400E"
             android:textSize="13sp" />
 
-        <!-- Student & Team Info -->
+        <!-- Student, Partner & Team Info -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="14dp"
-            android:text="Informasi Tim &amp; Dosen Pembimbing:"
+            android:text="Informasi Tim, Mitra &amp; Pembimbing:"
             android:textColor="@color/text_title"
             android:textSize="13sp"
             android:textStyle="bold" />
@@ -160,7 +161,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
-            android:text="Ketua: Ahmad Fauzi (3312301001)"
+            android:text="Ketua: Ahmad Fauzi (2316001001)"
             android:textColor="@color/text_muted"
             android:textSize="13sp" />
 
@@ -178,9 +179,30 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="2dp"
-            android:text="Pembimbing: Dr. Supardianto, S.ST., M.Eng."
+            android:text="Pembimbing: -"
             android:textColor="@color/text_muted"
             android:textSize="13sp" />
+
+        <TextView
+            android:id="@+id/tvDetailPartner"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:text="Mitra / Durasi: -"
+            android:textColor="@color/text_muted"
+            android:textSize="13sp" />
+
+        <TextView
+            android:id="@+id/tvDetailKanbanLogbook"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:background="#EEF2FF"
+            android:padding="10dp"
+            android:text="Kanban: - • Logbook: 0 catatan"
+            android:textColor="@color/pbl_primary"
+            android:textSize="12sp"
+            android:textStyle="bold" />
 
         <!-- Problem & Solution -->
         <TextView
@@ -225,22 +247,137 @@
             android:id="@+id/tvDetailOutcomes"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
+            android:layout_marginTop="6dp"
             android:lineSpacingExtra="2dp"
             android:text="Target: -"
             android:textColor="@color/pbl_primary"
             android:textSize="12sp"
             android:textStyle="bold" />
 
+        <!-- Student Action Row: Revisi & Hapus -->
+        <LinearLayout
+            android:id="@+id/containerStudentActions"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:orientation="horizontal"
+            android:visibility="gone">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnDeleteProposal"
+                android:layout_width="0dp"
+                android:layout_height="42dp"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:text="Hapus"
+                android:textAllCaps="false"
+                android:textColor="@color/status_rejected"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                app:backgroundTint="#FEE2E2"
+                app:cornerRadius="8dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnEditProposal"
+                android:layout_width="0dp"
+                android:layout_height="42dp"
+                android:layout_marginStart="6dp"
+                android:layout_weight="1.5"
+                android:background="@drawable/btn_primary"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:text="Revisi &amp; Kirim Ulang"
+                android:textAllCaps="false"
+                android:textColor="@color/white"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                app:backgroundTint="@null" />
+        </LinearLayout>
+
+        <!-- Dosen / Manpro Reviewer Actions -->
+        <LinearLayout
+            android:id="@+id/containerReviewerActions"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:background="#F8FAFC"
+            android:orientation="vertical"
+            android:padding="12dp"
+            android:visibility="gone">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Tindakan Reviewer / Manpro:"
+                android:textColor="@color/text_navy"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <EditText
+                android:id="@+id/etReviewerNoteInput"
+                android:layout_width="match_parent"
+                android:layout_height="68dp"
+                android:layout_marginTop="6dp"
+                android:background="@drawable/bg_edittext_normal"
+                android:gravity="top|start"
+                android:hint="Tuliskan catatan persetujuan atau poin revisi..."
+                android:inputType="textMultiLine"
+                android:padding="8dp"
+                android:textColor="@color/text_main"
+                android:textSize="12.5sp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:orientation="horizontal">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnRequestRevisionProposal"
+                    android:layout_width="0dp"
+                    android:layout_height="40dp"
+                    android:layout_marginEnd="6dp"
+                    android:layout_weight="1"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:text="Minta Revisi"
+                    android:textAllCaps="false"
+                    android:textColor="@color/white"
+                    android:textSize="12.5sp"
+                    android:textStyle="bold"
+                    app:backgroundTint="@color/status_pending"
+                    app:cornerRadius="8dp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnApproveProposal"
+                    android:layout_width="0dp"
+                    android:layout_height="40dp"
+                    android:layout_marginStart="6dp"
+                    android:layout_weight="1"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:text="Setujui Usulan"
+                    android:textAllCaps="false"
+                    android:textColor="@color/white"
+                    android:textSize="12.5sp"
+                    android:textStyle="bold"
+                    app:backgroundTint="@color/status_approved"
+                    app:cornerRadius="8dp" />
+            </LinearLayout>
+        </LinearLayout>
+
         <!-- Close Button -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnCloseDetail"
             android:layout_width="match_parent"
             android:layout_height="44dp"
-            android:layout_marginTop="20dp"
-            android:background="@drawable/btn_primary"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/btn_outline_purple"
             android:text="Tutup"
-            android:textColor="@color/white"
+            android:textAllCaps="false"
+            android:textColor="@color/pbl_primary"
             android:textSize="14sp"
             android:textStyle="bold"
             app:backgroundTint="@null" />

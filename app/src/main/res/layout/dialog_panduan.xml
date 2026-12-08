@@ -23,7 +23,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="2dp"
-            android:text="Sistem Informasi Aktivitas Proyek - Politeknik Negeri Batam"
+            android:text="Sistem Informasi Aktivitas Proyek - Politeknik Pertanian Negeri Samarinda"
             android:textColor="@color/text_muted"
             android:textSize="12sp" />
 
@@ -33,11 +33,10 @@
             android:layout_marginVertical="12dp"
             android:background="@color/border_card" />
 
-        <!-- Step 1 -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="1. Registrasi Akun Pengusul Mahasiswa"
+            android:text="1. Registrasi Akun Pengusul Mahasiswa / Mitra"
             android:textColor="@color/pbl_primary"
             android:textSize="14sp"
             android:textStyle="bold" />
@@ -47,11 +46,10 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
             android:lineSpacingExtra="2dp"
-            android:text="Ketikkan NIM Polibatam Anda secara manual pada menu 'Register Eksternal > Mahasiswa Polibatam'. Sistem akan otomatis memvalidasi nama dan program studi Anda. Setelah pendaftaran, hubungi Jurusan untuk aktivasi."
+            android:text="Ketikkan NIM Politani Samarinda Anda secara manual pada menu 'Register Eksternal &gt; Mahasiswa Politani Samarinda'. Sistem akan otomatis mengenali nama dan program studi Anda. Setelah pendaftaran, hubungi Jurusan untuk aktivasi."
             android:textColor="#374151"
             android:textSize="13sp" />
 
-        <!-- Step 2 -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -66,16 +64,15 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
             android:lineSpacingExtra="2dp"
-            android:text="Gunakan NIM dan kata sandi Anda untuk Sign In. Buka menu 'Usulan Mahasiswa' dan tekan '+ Usulan Baru'. Isi judul, skema (mandiri/kelompok), deskripsi masalah, solusi, dan calon dosen pembimbing."
+            android:text="Pilih Jenis User, lalu Sign In dengan ID Learning / NIM dan kata sandi Anda. Buka menu 'Usulan Mhs' dan tekan '+ Usulan Baru' untuk mengisi judul, skema, latar belakang, solusi, mitra, dan calon dosen pembimbing."
             android:textColor="#374151"
             android:textSize="13sp" />
 
-        <!-- Step 3 -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            android:text="3. Meninjau Status &amp; Revisi Proposal"
+            android:text="3. Review, Revisi &amp; Publikasi Pamer.in"
             android:textColor="@color/pbl_primary"
             android:textSize="14sp"
             android:textStyle="bold" />
@@ -85,7 +82,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
             android:lineSpacingExtra="2dp"
-            android:text="Status usulan akan berubah dari 'Menunggu Review' -&gt; 'Disetujui' atau 'Perlu Revisi'. Periksa catatan reviewer secara berkala di kartu usulan masing-masing."
+            android:text="Pantau status usulan ('Menunggu Review' -&gt; 'Disetujui' atau 'Perlu Revisi'). Jika ada catatan revisi dari Dosen/Manpro, Anda dapat langsung memperbaiki dan mengirim ulang usulan dari halaman detail. Luaran proyek akhir akan dipamerkan pada Ruang Karya Digital Pamer.in."
             android:textColor="#374151"
             android:textSize="13sp" />
 
