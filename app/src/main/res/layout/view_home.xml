@@ -247,7 +247,7 @@
                             android:id="@+id/tvStatAccepted"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="1,481"
+                            android:text="0"
                             android:textColor="@color/text_navy"
                             android:textSize="22sp"
                             android:textStyle="bold" />
@@ -287,7 +287,7 @@
                             android:id="@+id/tvStatStudents"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="3,829"
+                            android:text="0"
                             android:textColor="@color/text_navy"
                             android:textSize="22sp"
                             android:textStyle="bold" />
@@ -327,7 +327,7 @@
                             android:id="@+id/tvStatExternal"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="189"
+                            android:text="0"
                             android:textColor="@color/text_navy"
                             android:textSize="22sp"
                             android:textStyle="bold" />

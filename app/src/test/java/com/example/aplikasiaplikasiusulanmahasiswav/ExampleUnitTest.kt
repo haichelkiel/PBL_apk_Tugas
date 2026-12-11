@@ -1,14 +1,25 @@
 package com.example.aplikasiaplikasiusulanmahasiswav
 
+import com.example.aplikasiaplikasiusulanmahasiswav.data.InMemoryPblStorage
 import com.example.aplikasiaplikasiusulanmahasiswav.data.SampleDataRepository
 import com.example.aplikasiaplikasiusulanmahasiswav.model.Proposal
+import com.example.aplikasiaplikasiusulanmahasiswav.model.User
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
+import org.junit.Before
 import org.junit.Test
 
 class ExampleUnitTest {
+
+    private lateinit var storage: InMemoryPblStorage
+
+    @Before
+    fun setUp() {
+        storage = InMemoryPblStorage()
+        SampleDataRepository.initWithStorage(storage)
+    }
 
     @Test
     fun campusBranding_isPolitaniSamarinda() {
@@ -61,33 +72,83 @@ class ExampleUnitTest {
     }
 
     @Test
-    fun proposalLifecycle_createReviewAndUpdateWorks() {
-        val initialCount = SampleDataRepository.getProposals().size
+    fun homeAndShowcaseStatistics_reflectRealDataWithoutHardcodedOffsets() {
+        // Seed data: 1 approved proposal, 6 unique students, 2 external proposals + 3 external showcases = 5, 6 showcases
+        assertEquals(1, SampleDataRepository.getTotalAcceptedProjectsCount())
+        assertEquals(6, SampleDataRepository.getTotalStudentParticipantsCount())
+        assertEquals(5, SampleDataRepository.getTotalExternalProjectsCount())
+        assertEquals(6, SampleDataRepository.getTotalShowcasedCount())
+
+        // Register a new student -> student participant count increases by 1
+        SampleDataRepository.registerStudent(
+            nim = "H231600999",
+            name = "Rizka Amelia",
+            studyProgram = "D4 Teknologi Rekayasa Perangkat Lunak",
+            email = "rizka.amelia@politanisamarinda.ac.id",
+            password = "Password1"
+        )
+        assertEquals(7, SampleDataRepository.getTotalStudentParticipantsCount())
+
+        // Create and approve an external proposal -> external & accepted counts increase
         val created = SampleDataRepository.createProposal(
-            title = "Sistem Pemantauan Lahan Gambut",
-            category = "GIS, Geomatika & Pemetaan Lahan",
+            title = "Sistem Irigasi Hidroponik Mitra",
+            category = "IoT Pertanian & Greenhouse Pintar",
             scheme = "Kelompok",
-            teamMembers = listOf("Ahmad Fauzi (2316001001)"),
+            teamMembers = listOf("Rizka Amelia (H231600999)"),
             advisor = SampleDataRepository.advisorsList.first(),
-            background = "Risiko kekeringan lahan gambut.",
-            solution = "Sensor kelembaban + WebGIS.",
-            outcomes = listOf("WebGIS"),
+            background = "Irigasi manual kurang efisien.",
+            solution = "Sensor otomatis.",
+            outcomes = listOf("Prototype IoT"),
+            duration = SampleDataRepository.durationsList.first(),
+            externalPartner = "PT Kaltim Prima Agro"
+        )
+        assertEquals(6, SampleDataRepository.getTotalExternalProjectsCount())
+        assertEquals(1, SampleDataRepository.getTotalAcceptedProjectsCount())
+
+        SampleDataRepository.reviewProposal(created.id, Proposal.Status.DISETUJUI, "Layak")
+        assertEquals(2, SampleDataRepository.getTotalAcceptedProjectsCount())
+    }
+
+    @Test
+    fun persistenceAndSession_surviveAppRestartAndClearOnLogout() {
+        // Login as Dosen
+        val loginResult = SampleDataRepository.authenticate(
+            1,
+            "hendra.kusuma@politanisamarinda.ac.id",
+            "Dosen123"
+        )
+        assertTrue(loginResult is SampleDataRepository.AuthResult.Success)
+        assertTrue(SampleDataRepository.isLoggedIn)
+
+        // Create a proposal and delete a seeded proposal
+        val created = SampleDataRepository.createProposal(
+            title = "Monitoring Sawit Pintar",
+            category = "IoT Pertanian & Greenhouse Pintar",
+            scheme = "Mandiri",
+            teamMembers = listOf("Dr. Ir. Hendra Kusuma, S.Kom., M.T."),
+            advisor = SampleDataRepository.advisorsList.first(),
+            background = "Pemantauan lahan.",
+            solution = "Sensor kelembaban.",
+            outcomes = listOf("Aplikasi"),
             duration = SampleDataRepository.durationsList.first()
         )
-        assertEquals(initialCount + 1, SampleDataRepository.getProposals().size)
-        assertEquals(Proposal.Status.MENUNGGU_REVIEW, created.status)
+        SampleDataRepository.deleteProposal("USL-PBL-2026-003")
 
-        val reviewed = SampleDataRepository.reviewProposal(
-            created.id,
-            Proposal.Status.PERLU_REVISI,
-            "Tambahkan peta lokasi"
-        )
-        assertTrue(reviewed)
-        val afterReview = SampleDataRepository.getProposals().firstOrNull { it.id == created.id }
-        assertNotNull(afterReview)
-        assertEquals(Proposal.Status.PERLU_REVISI, afterReview?.status)
+        // Simulate app restart using the same persistent storage
+        SampleDataRepository.initWithStorage(storage)
 
-        SampleDataRepository.deleteProposal(created.id)
-        assertEquals(initialCount, SampleDataRepository.getProposals().size)
+        // Session is restored without re-login
+        assertTrue(SampleDataRepository.isLoggedIn)
+        assertEquals(User.Role.DOSEN, SampleDataRepository.currentUser.role)
+
+        // Created proposal persists and deleted seed proposal does not reappear
+        val proposalsAfterRestart = SampleDataRepository.getProposals()
+        assertTrue(proposalsAfterRestart.any { it.id == created.id })
+        assertFalse(proposalsAfterRestart.any { it.id == "USL-PBL-2026-003" })
+
+        // Logout clears saved session across restart
+        SampleDataRepository.logout()
+        SampleDataRepository.initWithStorage(storage)
+        assertFalse(SampleDataRepository.isLoggedIn)
     }
 }

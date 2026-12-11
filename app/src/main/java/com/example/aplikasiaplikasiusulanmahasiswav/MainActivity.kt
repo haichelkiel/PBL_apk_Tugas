@@ -79,6 +79,8 @@ class MainActivity : AppCompatActivity() {
             insets
         }
 
+        SampleDataRepository.init(applicationContext)
+
         setupNavigation()
         setupHomeView()
         setupTentangView()
@@ -87,7 +89,12 @@ class MainActivity : AppCompatActivity() {
         setupRegisterView()
         setupUsulanView()
 
-        showView(R.id.menu_home)
+        val initialViewId = if (SampleDataRepository.isLoggedIn) {
+            R.id.menu_usulan
+        } else {
+            R.id.menu_home
+        }
+        showView(initialViewId)
         heroHandler.postDelayed(heroWordRunnable, 2200)
 
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
@@ -116,6 +123,16 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun showView(viewId: Int, updateBottomNav: Boolean = true) {
+        if (viewId == R.id.menu_usulan && !SampleDataRepository.isLoggedIn) {
+            Toast.makeText(
+                this,
+                "Silakan login terlebih dahulu untuk mengakses Usulan",
+                Toast.LENGTH_SHORT
+            ).show()
+            showView(R.id.menu_login, updateBottomNav = true)
+            return
+        }
+
         binding.viewHome.root.visibility = if (viewId == R.id.menu_home) View.VISIBLE else View.GONE
         binding.viewTentang.root.visibility = if (viewId == VIEW_TENTANG_ID) View.VISIBLE else View.GONE
         binding.viewShowcase.root.visibility = if (viewId == R.id.menu_showcase) View.VISIBLE else View.GONE
@@ -145,7 +162,13 @@ class MainActivity : AppCompatActivity() {
         home.btnNavHome.setOnClickListener { showView(R.id.menu_home) }
         home.btnNavTentang.setOnClickListener { showView(VIEW_TENTANG_ID) }
         home.btnNavRegister.setOnClickListener { showView(R.id.menu_register) }
-        home.btnNavLogin.setOnClickListener { showView(R.id.menu_login) }
+        home.btnNavLogin.setOnClickListener {
+            if (SampleDataRepository.isLoggedIn) {
+                showView(R.id.menu_usulan)
+            } else {
+                showView(R.id.menu_login)
+            }
+        }
 
         home.btnHeroShowcase.setOnClickListener { showView(R.id.menu_showcase) }
         home.btnHeroUsulan.setOnClickListener { showView(R.id.menu_usulan) }
@@ -211,7 +234,13 @@ class MainActivity : AppCompatActivity() {
         val tentang = binding.viewTentang
 
         tentang.btnTentangBack.setOnClickListener { showView(R.id.menu_home) }
-        tentang.btnTentangLogin.setOnClickListener { showView(R.id.menu_login) }
+        tentang.btnTentangLogin.setOnClickListener {
+            if (SampleDataRepository.isLoggedIn) {
+                showView(R.id.menu_usulan)
+            } else {
+                showView(R.id.menu_login)
+            }
+        }
         tentang.btnTentangJoin.setOnClickListener { showView(R.id.menu_register) }
         tentang.btnTentangPanduan.setOnClickListener { showPanduanDialog() }
         tentang.btnTentangStartRegister.setOnClickListener { showView(R.id.menu_register) }
@@ -579,6 +608,7 @@ class MainActivity : AppCompatActivity() {
             }
 
             SampleDataRepository.registerStudent(nim, nama, prodi, email, pass1)
+            refreshHomeView()
 
             AlertDialog.Builder(this)
                 .setTitle("Registrasi Berhasil!")
@@ -653,7 +683,9 @@ class MainActivity : AppCompatActivity() {
         val usulan = binding.viewUsulan
 
         usulan.ivLogoutUsulan.setOnClickListener {
-            SampleDataRepository.isLoggedIn = false
+            SampleDataRepository.logout()
+            binding.viewLogin.etLoginPassword.setText("")
+            refreshHomeView()
             Toast.makeText(this, "Keluar dari sesi SIAP-PBL", Toast.LENGTH_SHORT).show()
             showView(R.id.menu_login)
         }
@@ -993,6 +1025,7 @@ class MainActivity : AppCompatActivity() {
                     SampleDataRepository.deleteProposal(proposal.id)
                     dialog.dismiss()
                     refreshUsulanDashboard()
+                    refreshHomeView()
                     Toast.makeText(this, "Usulan dihapus", Toast.LENGTH_SHORT).show()
                 }
                 .setNegativeButton("Batal", null)
